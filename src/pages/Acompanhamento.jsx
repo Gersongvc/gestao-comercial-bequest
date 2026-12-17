@@ -355,7 +355,7 @@ function MesAMes({ assessores, custodia, captacao, metasCust, metasCap }) {
                   </th>
                 );
               })}
-              <th style={{ textAlign: 'right', minWidth: 165, background: '#1A1F36', color: '#fff', fontSize: 11, whiteSpace: 'nowrap', borderLeft: '3px solid #1A1F36' }}>
+              <th style={{ textAlign: 'right', minWidth: 165, background: '#1C2429', color: '#fff', fontSize: 11, whiteSpace: 'nowrap', borderLeft: '3px solid #1C2429' }}>
                 {periodo === 'ano' ? '∑ Total Ano' : '∑ Últ. 12 Meses'}
               </th>
             </tr>
@@ -375,7 +375,7 @@ function MesAMes({ assessores, custodia, captacao, metasCust, metasCap }) {
                 : base2025 + totalCapBase  * CRESCIMENTO_CAPTACAO_2026  * peso;
 
               const CELL_BASE = { textAlign: 'right', fontFamily: 'Space Grotesk', fontSize: 11, fontWeight: 600 };
-              const CELL_ANO  = { textAlign: 'right', fontFamily: 'Space Grotesk', fontSize: 12, fontWeight: 700, borderLeft: '3px solid #1A1F36', background: '#F0F2FA' };
+              const CELL_ANO  = { textAlign: 'right', fontFamily: 'Space Grotesk', fontSize: 12, fontWeight: 700, borderLeft: '3px solid #1C2429', background: '#F0F2FA' };
 
               const anoReal  = colunas.reduce((s, slot) => s + realValS(a.cod, slot), 0);
               const anoMeta  = colunas.reduce((s, _, k) => s + metaAjustadoS(a.cod, k), 0);
@@ -503,7 +503,7 @@ function MesAMes({ assessores, custodia, captacao, metasCust, metasCap }) {
               const anoTotalReal  = colunas.reduce((s, _, k) => s + totalRealizadoS(k), 0);
               const anoTotalMeta  = colunas.reduce((s, _, k) => s + totalObjetivoS(k), 0);
               const anoTotalSaldo = anoTotalReal - anoTotalMeta;
-              const CELL_ANO_TOT  = { textAlign: 'right', fontFamily: 'Space Grotesk', fontSize: 12, fontWeight: 700, borderLeft: '3px solid #1A1F36', background: '#E8EAF6' };
+              const CELL_ANO_TOT  = { textAlign: 'right', fontFamily: 'Space Grotesk', fontSize: 12, fontWeight: 700, borderLeft: '3px solid #1C2429', background: '#E8EAF6' };
 
               return (
                 <>
