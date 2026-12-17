@@ -921,8 +921,9 @@ function PorCidade({ assessores, custodia, captacao, metasCust, metasCap }) {
 function VisaoGeral({ assessores, custodia, captacao }) {
   const mesAtual = new Date().getMonth();
   const [mes, setMes] = useState(mesAtual);
+  const [filtroCidade, setFiltroCidade] = useState('');
 
-  const ativos = assessores.filter(a => a.ativo);
+  const ativos = assessores.filter(a => a.ativo && (!filtroCidade || a.cidade === filtroCidade));
 
   // Custódia no mês selecionado
   const custLista = ativos
@@ -948,6 +949,10 @@ function VisaoGeral({ assessores, custodia, captacao }) {
     <>
       {/* Seletor de mês */}
       <div className="filters-bar" style={{ marginBottom: 20 }}>
+        <select value={filtroCidade} onChange={e => setFiltroCidade(e.target.value)}>
+          <option value="">Todas as cidades</option>
+          {Object.entries(CIDADES).map(([c, n]) => <option key={c} value={c}>{n}</option>)}
+        </select>
         <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text2)' }}>Mês:</label>
         <div className="toggle-group">
           {MESES.map((m, i) => (
@@ -963,7 +968,7 @@ function VisaoGeral({ assessores, custodia, captacao }) {
           <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <i className="ti ti-building-bank" style={{ color: 'var(--gold)', fontSize: 16 }} />
             <span style={{ fontWeight: 700, fontSize: 14 }}>Custódia</span>
-            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text3)' }}>{MESES_FULL[mes]}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text3)' }}>{filtroCidade ? `${CIDADES[filtroCidade]} · ` : ''}{MESES_FULL[mes]}</span>
           </div>
           <div style={{ overflowY: 'auto', maxHeight: 520 }}>
             <table>
@@ -1017,7 +1022,7 @@ function VisaoGeral({ assessores, custodia, captacao }) {
           <div style={{ padding: '14px 18px', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', gap: 10 }}>
             <i className="ti ti-trending-up" style={{ color: 'var(--gold)', fontSize: 16 }} />
             <span style={{ fontWeight: 700, fontSize: 14 }}>Captação Líquida</span>
-            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text3)' }}>{MESES_FULL[mes]}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text3)' }}>{filtroCidade ? `${CIDADES[filtroCidade]} · ` : ''}{MESES_FULL[mes]}</span>
           </div>
           <div style={{ overflowY: 'auto', maxHeight: 520 }}>
             <table>
