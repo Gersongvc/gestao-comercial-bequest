@@ -1,24 +1,24 @@
 :root {
   /* ── Bequest Capital — Identidade Visual ── */
-  --gold:    #FBBC1B;
-  --gold-dk: #D9A010;
-  --gold-lt: #FDD35F;
+  --gold:    #F5B904;
+  --gold-dk: #D9A300;
+  --gold-lt: #FAD55C;
 
   /* Superfícies escuras (hero/sidebar) */
-  --dark:    #1B1B1E;
-  --dark2:   #111114;
-  --dark3:   #2A2A2F;
+  --dark:    #1F1F1F;
+  --dark2:   #0D1114;
+  --dark3:   #1C2429;
 
   /* Fundo da área principal: off-white quente para contrastar com o dark */
   --bg:      #F7F5F0;
   --surface: #FFFFFF;
   --surface2:#F0EDE5;
-  --border:  #E5E0D5;
+  --border:  #E0E0E0;
 
   /* Texto */
-  --text:    #1B1B1E;
-  --text2:   #4A4A52;
-  --text3:   #8A8A96;
+  --text:    #1F1F1F;
+  --text2:   #5E5E5E;
+  --text3:   #7E7E7E;
 
   /* Cores funcionais */
   --blue:    #185FA5;
@@ -36,7 +36,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Raleway', 'Inter', sans-serif;
+  font-family: 'Lato', 'Inter', sans-serif;
   background: var(--bg);
   color: var(--text);
   font-size: 14px;
@@ -51,7 +51,7 @@ body {
 .sidebar {
   width: var(--sidebar-w);
   background: var(--dark2);
-  border-right: 1px solid rgba(251,188,27,0.12);
+  border-right: 1px solid rgba(245,185,4,0.12);
   position: fixed;
   top: 0; left: 0; bottom: 0;
   display: flex; flex-direction: column;
@@ -62,20 +62,16 @@ body {
 
 .sidebar-logo {
   padding: 20px 20px 16px;
-  border-bottom: 1px solid rgba(251,188,27,0.15);
+  border-bottom: 1px solid rgba(245,185,4,0.15);
   white-space: nowrap;
   overflow: hidden;
 }
-.sidebar-logo h2 {
-  font-family: 'Raleway', sans-serif;
-  font-size: 15px; font-weight: 800;
-  color: var(--gold); letter-spacing: 0.04em;
-  transition: opacity 0.15s;
-  text-transform: uppercase;
-}
+.sidebar-logo img { display: block; transition: opacity 0.15s; }
+.sidebar-logo .logo-full { width: 168px; height: auto; }
+.sidebar-logo .logo-mark { display: none; width: 26px; height: auto; margin: 0 auto; }
 .sidebar-logo p {
   font-size: 10px; color: rgba(255,255,255,0.4);
-  margin-top: 2px; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: 8px; letter-spacing: 0.08em; text-transform: uppercase;
   transition: opacity 0.15s;
 }
 
@@ -93,8 +89,8 @@ body {
 }
 .nav-item i { font-size: 17px; min-width: 20px; text-align: center; flex-shrink: 0; }
 .nav-label { transition: opacity 0.15s; }
-.nav-item:hover { background: rgba(251,188,27,0.10); color: var(--gold); }
-.nav-item.active { background: rgba(251,188,27,0.16); color: var(--gold); border-left: 3px solid var(--gold); padding-left: 9px; }
+.nav-item:hover { background: rgba(245,185,4,0.10); color: var(--gold); }
+.nav-item.active { background: rgba(245,185,4,0.16); color: var(--gold); border-left: 3px solid var(--gold); padding-left: 9px; }
 
 .nav-footer-text {
   font-size: 11px; color: rgba(255,255,255,0.3); line-height: 1.4;
@@ -120,7 +116,6 @@ body {
 .sidebar-collapsed .sidebar {
   width: var(--sidebar-collapsed-w);
 }
-.sidebar-collapsed .sidebar-logo h2,
 .sidebar-collapsed .sidebar-logo p,
 .sidebar-collapsed .nav-label,
 .sidebar-collapsed .nav-footer-text {
@@ -130,6 +125,8 @@ body {
 .sidebar-collapsed .sidebar-logo {
   padding: 24px 8px 16px;
 }
+.sidebar-collapsed .sidebar-logo .logo-full { display: none; }
+.sidebar-collapsed .sidebar-logo .logo-mark { display: block; }
 .sidebar-collapsed .nav-item {
   padding: 9px 0;
   justify-content: center;
@@ -155,8 +152,8 @@ body {
   position: sticky; top: 0; z-index: 50;
 }
 .topbar h1 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px; font-weight: 600; color: var(--text);
+  font-family: 'Quattrocento', serif;
+  font-size: 19px; font-weight: 700; color: var(--text);
 }
 .topbar-date { font-size: 13px; color: var(--text3); }
 
@@ -260,7 +257,7 @@ tr.total-row td {
   font-family: inherit;
 }
 .filters-bar input:focus, .filters-bar select:focus {
-  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(251,188,27,0.18);
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,185,4,0.18);
 }
 
 /* ── Buttons ── */
@@ -318,7 +315,7 @@ tr.total-row td {
   font-size: 13px; color: var(--text); font-family: inherit; outline: none;
 }
 .form-group input:focus, .form-group select:focus {
-  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(251,188,27,0.18);
+  border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,185,4,0.18);
 }
 .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
 
@@ -332,7 +329,7 @@ tr.total-row td {
 .editable-table input[type="number"]:hover { border-color: var(--border); }
 .editable-table input[type="number"]:focus {
   border-color: var(--gold); background: #fff;
-  box-shadow: 0 0 0 2px rgba(251,188,27,0.18); outline: none;
+  box-shadow: 0 0 0 2px rgba(245,185,4,0.18); outline: none;
 }
 
 /* ── Value colors ── */

@@ -35,7 +35,8 @@ export default function Layout() {
     <div className={`app-shell${collapsed ? ' sidebar-collapsed' : ''}`}>
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <h2>Bequest Capital</h2>
+          <img className="logo-full" src="/logo-bequest.png" alt="Bequest Capital" />
+          <img className="logo-mark" src="/logo-bequest-b.png" alt="Bequest" />
           <p>Gestão Comercial</p>
         </div>
         <nav className="sidebar-nav">
